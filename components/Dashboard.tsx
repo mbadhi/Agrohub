@@ -25,6 +25,8 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
 
   const handleGetAiInsights = async () => {
     setAiLoading(true);
+    setAiData(null);
+    setWeatherData(null);
     try {
       const [price, weather] = await Promise.all([
         getPriceSuggestion('Tomatoes', region, currency),
@@ -70,7 +72,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
               <div className="bg-emerald-500/20 p-2 rounded-lg">
                 <svg className="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
               </div>
-              <h4 className="text-lg font-bold">Smart Pricing Insight</h4>
+              <h4 className="text-lg font-bold">AI Pricing Estimate</h4>
             </div>
             {aiLoading ? (
               <div className="animate-pulse space-y-3">
@@ -79,6 +81,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
               </div>
             ) : aiData ? (
               <div>
+                <p className="text-xs text-emerald-200 mb-2">AI estimate, not live market data. Verify locally before making decisions.</p>
                 <p className="text-2xl font-bold mb-2">{aiData.suggestedPrice}</p>
                 <p className="text-emerald-200/80 text-sm mb-4">{aiData.reasoning}</p>
                 <div className="bg-white/10 p-3 rounded-xl border border-white/10 text-xs">
@@ -86,7 +89,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
                 </div>
               </div>
             ) : (
-              <p className="text-stone-300 italic">Regional market pricing estimates loading...</p>
+              <p className="text-stone-300 italic">Price insights are currently unavailable.</p>
             )}
           </div>
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
@@ -98,7 +101,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
               <div className="bg-stone-500/20 p-2 rounded-lg">
                 <svg className="w-6 h-6 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
               </div>
-              <h4 className="text-lg font-bold">Weather for {locationInfo?.regionName || 'your area'}</h4>
+              <h4 className="text-lg font-bold">Seasonal Guidance for {locationInfo?.regionName || 'your area'}</h4>
             </div>
             {aiLoading ? (
               <div className="animate-pulse space-y-3">
@@ -107,6 +110,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
               </div>
             ) : weatherData ? (
               <div>
+                <p className="text-xs text-stone-300 mb-2">AI guidance, not a live forecast. Check an official forecast before acting.</p>
                 <p className="text-sm font-medium mb-3">{weatherData.outlook}</p>
                 <ul className="space-y-2">
                   {weatherData.advice.map((item: string, idx: number) => (
@@ -124,7 +128,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, locationInfo }) => {
                 </div>
               </div>
             ) : (
-              <p className="text-stone-300 italic">Regional weather forecast loading...</p>
+              <p className="text-stone-300 italic">Seasonal guidance is currently unavailable.</p>
             )}
           </div>
         </div>
